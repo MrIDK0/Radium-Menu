@@ -12,7 +12,7 @@ using namespace geode::prelude;
 
 class $modify(RadiumTouchDispatcher, CCTouchDispatcher) {
     void touches(CCSet* touches, CCEvent* event, unsigned int type) {
-        if (!touches || !Radium::Ui::isOpen()) {
+        if (!touches) {
             return CCTouchDispatcher::touches(touches, event, type);
         }
 
@@ -21,20 +21,33 @@ class $modify(RadiumTouchDispatcher, CCTouchDispatcher) {
             return CCTouchDispatcher::touches(touches, event, type);
         }
 
-        ImGuiIO& io = ImGui::GetIO();
-        ImVec2 pos = ImGuiCocos::cocosToFrame(touch->getLocation());
+        // Always mirror touch state into ImGui so its internal mouse state
+        // (including in-progress drags) stays consistent. This is what keeps
+        // WantCaptureMouse accurate from frame to frame.
+        if (Radium::Ui::isReady()) {
+            ImGuiIO& io = ImGui::GetIO();
+            ImVec2 pos = ImGuiCocos::cocosToFrame(touch->getLocation());
 
-        io.AddMouseSourceEvent(ImGuiMouseSource_TouchScreen);
-        io.AddMousePosEvent(pos.x, pos.y);
+            io.AddMouseSourceEvent(ImGuiMouseSource_TouchScreen);
+            io.AddMousePosEvent(pos.x, pos.y);
 
-        if (type == CCTOUCHBEGAN) {
-            io.AddMouseButtonEvent(0, true);
-            log::info("Radium touch began at {}, {} (display {}x{}, capture {})",
-                pos.x, pos.y, io.DisplaySize.x, io.DisplaySize.y, io.WantCaptureMouse);
-        } else if (type == CCTOUCHENDED || type == CCTOUCHCANCELLED) {
-            io.AddMouseButtonEvent(0, false);
-            log::info("Radium touch ended at {}, {}", pos.x, pos.y);
+            if (type == CCTOUCHBEGAN) {
+                io.AddMouseButtonEvent(0, true);
+            } else if (type == CCTOUCHENDED || type == CCTOUCHCANCELLED) {
+                io.AddMouseButtonEvent(0, false);
+            }
+
+            // KEY FIX: only consume the touch when ImGui actually wants it
+            // (cursor/touch is over an ImGui window, or an ImGui drag is in
+            // progress). Previously this consumed every touch whenever the
+            // UI was open, which starved GD's CCLayer buttons.
+            if (io.WantCaptureMouse) {
+                return;
+            }
         }
+
+        // ImGui does not want this touch — let Geometry Dash handle it.
+        CCTouchDispatcher::touches(touches, event, type);
     }
 };
 
