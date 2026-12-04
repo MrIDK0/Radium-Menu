@@ -13,21 +13,23 @@ class $modify(RadiumHitboxPlayLayer, PlayLayer) {
         Radium::HitboxNode* node = nullptr;
     };
 
-    bool init(GJGameLevel* level, bool useReplay, bool dontCreateObjects) {
-        if (!PlayLayer::init(level, useReplay, dontCreateObjects)) return false;
-
-        m_fields->node = Radium::HitboxNode::create();
-        if (m_fields->node) {
-            m_fields->node->setZOrder(100);
-            m_fields->node->setVisible(Radium::Hitboxes::isEnabled());
-            this->addChild(m_fields->node);
-        }
-
-        return true;
-    }
-
     void update(float dt) {
         PlayLayer::update(dt);
+
+        // Lazy-create on first update so m_objectLayer is guaranteed to exist.
+        if (!m_fields->node) {
+            m_fields->node = Radium::HitboxNode::create();
+            if (m_fields->node) {
+                m_fields->node->setZOrder(100);
+                m_fields->node->setPosition({0, 0});
+                // KEY FIX: parent to m_objectLayer (world space), not PlayLayer.
+                if (m_objectLayer) {
+                    m_objectLayer->addChild(m_fields->node);
+                } else {
+                    this->addChild(m_fields->node);
+                }
+            }
+        }
 
         auto node = m_fields->node;
         if (!node) return;
@@ -58,5 +60,13 @@ class $modify(RadiumHitboxPlayLayer, PlayLayer) {
             node->addToPlayer2Queue(m_player2->getObjectRect());
             node->drawForPlayer2(m_player2);
         }
+    }
+
+    void onQuit() {
+        if (m_fields->node) {
+            m_fields->node->removeFromParentAndCleanup(true);
+            m_fields->node = nullptr;
+        }
+        PlayLayer::onQuit();
     }
 };
