@@ -1,4 +1,5 @@
 #include "Ui.hpp"
+#include "Hitboxes.hpp"
 #include "MainLevelBypass.hpp"
 #include "Noclip.hpp"
 #include "Paths.hpp"
@@ -129,18 +130,18 @@ namespace Radium::Ui {
     void init() {
         if (s_ready) return;
 
-        addTab("Main", [] {
+        addTab("Global", [] {
             TpsBypass::renderUi();
             ImGui::Spacing();
             Speedhack::renderUi();
         });
-        addTab("Bypass", [] { Noclip::renderUi(); });
+        addTab("Player", [] { Noclip::renderUi(); });
         addTab("Unlocks", [] {
             UnlockIcons::renderUi();
             ImGui::Spacing();
             MainLevelBypass::renderUi();
         });
-        addTab("Bot", [] { RadiumReplay::renderUi(); });
+        addTab("Replay", [] { RadiumReplay::renderUi(); });
         addTab("Utils", [] { Hitboxes::renderUi(); });
 
         ImGuiCocos::get()
