@@ -2,6 +2,7 @@
 
 #include "Assist/Speedhack.hpp"
 #include "Physics/TpsBypass.hpp"
+#include "Utility/Hitboxes.hpp"        
 #include "Utility/MainLevelBypass.hpp"
 #include "Utility/Noclip.hpp"
 #include "Utility/Ui.hpp"
@@ -15,5 +16,6 @@ $on_mod(Loaded) {
     Radium::Noclip::load();
     Radium::UnlockIcons::load();
     Radium::MainLevelBypass::load();
+    Radium::Hitboxes::load();          
     Radium::Ui::init();
 }
