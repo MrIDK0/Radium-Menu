@@ -1,8 +1,8 @@
 {
     "geode": "5.11.2",
     "gd": {
-        "win": "*",
-        "mac": "*",
+        "win": "2.2081",
+        "mac": "2.2081",
         "android": "2.2081"
     },
     "id": "radium-team.radium",
