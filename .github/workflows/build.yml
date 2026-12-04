@@ -11,8 +11,6 @@ jobs:
         config:
           - name: Windows
             os: windows-latest
-          - name: macOS
-            os: macos-latest
           - name: Android64
             os: ubuntu-latest
             target: Android64
