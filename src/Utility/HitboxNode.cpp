@@ -136,7 +136,6 @@ namespace Radium {
     void HitboxNode::drawForObject(GameObject* obj) {
         if (!obj) return;
         if (obj->m_objectID != 749 && obj->getType() == GameObjectType::Decoration) return;
-        if (!obj->m_active) return;
 
         ccColor4B color;
         switch (obj->getType()) {
@@ -232,39 +231,22 @@ namespace Radium {
     std::vector<CCPoint> HitboxNode::triangleForObject(GameObject* obj) {
         std::vector<CCPoint> points(3);
         int i = 0;
-        obj->updateOrientedBox();
-        if (obj->m_objectOBB2D) {
-            auto obb = obj->m_objectOBB2D;
-            if (obj->isFlipX() || !obj->isFlipY()) points[i++] = obb->m_p1_1;
-            if (!obj->isFlipX() || !obj->isFlipY()) points[i++] = obb->m_p1_2;
-            if (!obj->isFlipX() || obj->isFlipY())  points[i++] = obb->m_p1_3;
-            if (obj->isFlipX() || obj->isFlipY())   points[i++] = obb->m_p1_4;
-        } else {
-            auto rect = obj->getObjectRect();
-            if (obj->isFlipX() || !obj->isFlipY())  points[i++] = CCPointMake(rect.getMinX(), rect.getMinY());
-            if (!obj->isFlipX() || !obj->isFlipY()) points[i++] = CCPointMake(rect.getMinX(), rect.getMaxY());
-            if (!obj->isFlipX() || obj->isFlipY())  points[i++] = CCPointMake(rect.getMaxX(), rect.getMaxY());
-            if (obj->isFlipX() || obj->isFlipY())   points[i++] = CCPointMake(rect.getMaxX(), rect.getMinY());
-        }
+        auto rect = obj->getObjectRect();
+        if (obj->isFlipX() || !obj->isFlipY())  points[i++] = CCPointMake(rect.getMinX(), rect.getMinY());
+        if (!obj->isFlipX() || !obj->isFlipY()) points[i++] = CCPointMake(rect.getMinX(), rect.getMaxY());
+        if (!obj->isFlipX() || obj->isFlipY())  points[i++] = CCPointMake(rect.getMaxX(), rect.getMaxY());
+        if (obj->isFlipX() || obj->isFlipY())   points[i++] = CCPointMake(rect.getMaxX(), rect.getMinY());
         return points;
     }
 
     std::vector<CCPoint> HitboxNode::quadrilateralForObject(GameObject* obj) {
-        std::vector<CCPoint> points(4);
-        if (obj->m_objectOBB2D) {
-            auto obb = obj->m_objectOBB2D;
-            points[0] = obb->m_p1_1;
-            points[1] = obb->m_p1_2;
-            points[2] = obb->m_p1_3;
-            points[3] = obb->m_p1_4;
-        } else {
-            auto rect = obj->getObjectRect();
-            points[0] = CCPointMake(rect.getMinX(), rect.getMinY());
-            points[1] = CCPointMake(rect.getMinX(), rect.getMaxY());
-            points[2] = CCPointMake(rect.getMaxX(), rect.getMaxY());
-            points[3] = CCPointMake(rect.getMaxX(), rect.getMinY());
-        }
-        return points;
+        auto rect = obj->getObjectRect();
+        return {
+            CCPointMake(rect.getMinX(), rect.getMinY()),
+            CCPointMake(rect.getMinX(), rect.getMaxY()),
+            CCPointMake(rect.getMaxX(), rect.getMaxY()),
+            CCPointMake(rect.getMaxX(), rect.getMinY()),
+        };
     }
 
-      }
+}
