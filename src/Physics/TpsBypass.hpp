@@ -10,8 +10,8 @@ namespace Radium::TpsBypass {
 
 
     inline constexpr float kVanillaTps = 240.f;
-    inline constexpr float kMinTps = 240.f;
-    inline constexpr float kMaxTps = 10000.f;
+    inline constexpr float kMinTps = 0.1f;
+    inline constexpr float kMaxTps = 100000000.f;
     inline constexpr int kMaxTicksPerFrame = 600;
 
 
