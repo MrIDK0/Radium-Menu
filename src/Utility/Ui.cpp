@@ -141,7 +141,7 @@ namespace Radium::Ui {
             MainLevelBypass::renderUi();
         });
         addTab("Bot", [] { RadiumReplay::renderUi(); });
-        addTab("Utils", [] {});
+        addTab("Utils", [] { Hitboxes::renderUi(); });
 
         ImGuiCocos::get()
             .setup([] {
