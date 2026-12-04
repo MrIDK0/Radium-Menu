@@ -1,6 +1,8 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/PlayLayer.hpp>
 
+#include <cmath>
+
 #include "Utility/HitboxNode.hpp"
 #include "Utility/Hitboxes.hpp"
 
@@ -34,20 +36,20 @@ class $modify(RadiumHitboxPlayLayer, PlayLayer) {
         node->setVisible(enabled);
         if (!enabled) return;
 
-        // Sync options every frame so the toggle in the UI is instant.
         node->m_drawTrail    = Radium::Hitboxes::drawTrail();
         node->m_noLimitTrail = Radium::Hitboxes::noLimitTrail();
 
         node->clear();
 
-        // Objects (drawForObject skips decorations/inactive internally).
         if (m_objects) {
+            float px = m_player1 ? m_player1->getPositionX() : 0.f;
             for (auto obj : CCArrayExt<GameObject*>(m_objects)) {
-                if (obj) node->drawForObject(obj);
+                if (!obj) continue;
+                if (std::abs(obj->getPositionX() - px) > 1200.f) continue;
+                node->drawForObject(obj);
             }
         }
 
-        // Players + trail.
         if (m_player1) {
             node->addToPlayer1Queue(m_player1->getObjectRect());
             node->drawForPlayer1(m_player1);
