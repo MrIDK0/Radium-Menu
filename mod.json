@@ -1,9 +1,9 @@
 {
-    "geode": "6.0.0",
+    "geode": "5.11.2",
     "gd": {
         "win": "*",
         "mac": "*",
-        "android": "*"
+        "android": "2.2081"
     },
     "id": "radium-team.radium",
     "name": "Radium",
