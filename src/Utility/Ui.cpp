@@ -129,18 +129,19 @@ namespace Radium::Ui {
     void init() {
         if (s_ready) return;
 
-        addTab("Global", [] {
+        addTab("Main", [] {
             TpsBypass::renderUi();
             ImGui::Spacing();
             Speedhack::renderUi();
         });
-        addTab("Player", [] { Noclip::renderUi(); });
+        addTab("Bypass", [] { Noclip::renderUi(); });
         addTab("Unlocks", [] {
             UnlockIcons::renderUi();
             ImGui::Spacing();
             MainLevelBypass::renderUi();
         });
-        addTab("Replay", [] { RadiumReplay::renderUi(); });
+        addTab("Bot", [] { RadiumReplay::renderUi(); });
+        addTab("Utils", [] {});
 
         ImGuiCocos::get()
             .setup([] {
