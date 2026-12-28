@@ -25,7 +25,7 @@ jobs:
         uses: geode-sdk/build-geode-mod@main
         with:
           combine: true
-          sdk: v5.11.2
+          sdk: v6.2.0
           target: ${{ matrix.config.target }}
 
   package:
