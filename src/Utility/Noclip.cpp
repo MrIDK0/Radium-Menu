@@ -40,5 +40,4 @@ namespace Radium::Noclip {
             resetBlockedDeaths();
         }
     }
-
 }
